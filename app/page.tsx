@@ -30,18 +30,18 @@ export default function LandingPage() {
       {/* ── HERO ── */}
       <section className="bg-gradient-to-b from-slate-50 to-white py-24 px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-red-50 text-red-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-8 border border-red-100">
-            <AlertTriangle className="w-3.5 h-3.5" />
-            For roofers, electricians, plumbers, groundworkers &amp; fit-out contractors
+          <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-8 border border-blue-100">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            For directors &amp; owners of small UK construction businesses
           </div>
           <h1 className="text-5xl font-extrabold text-slate-900 tracking-tight mb-6 leading-tight">
-            Stop Losing Jobs<br />
-            <span className="text-blue-600">Over Missing RAMS</span>
+            You&apos;re running the jobs.<br />
+            <span className="text-blue-600">Who&apos;s running your compliance?</span>
           </h1>
           <p className="text-xl text-slate-500 mb-4 max-w-2xl mx-auto leading-relaxed">
-            We generate your RAMS and compliance documents, get them reviewed by a qualified H&amp;S professional, and have them ready to submit — in 48 hours.
+            If you&apos;re the director, the site manager, and the person writing RAMS at 10pm — SiteReady is built for you. We handle your compliance documents so you can get back to running your business.
           </p>
-          <p className="text-base text-slate-400 mb-10">No consultants. No chasing. No last-minute panics before a job starts.</p>
+          <p className="text-base text-slate-400 mb-10">RAMS reviewed by a qualified H&amp;S professional. Ready to submit in 48 hours. No consultants, no faff.</p>
           <div className="flex items-center justify-center gap-4">
             <Link href="/onboarding" className="bg-blue-600 text-white font-bold px-8 py-3.5 rounded-xl hover:bg-blue-700 transition-colors flex items-center gap-2 shadow-lg shadow-blue-100">
               Get Compliant in 48 Hours
@@ -105,25 +105,25 @@ export default function LandingPage() {
       <section className="py-20 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Sound familiar?</h2>
-            <p className="text-slate-500 max-w-xl mx-auto">Most trades businesses lose work not because of the quality of their work — but because the paperwork isn&apos;t right.</p>
+            <h2 className="text-3xl font-bold text-slate-900 mb-4">If this is you, you&apos;re in the right place</h2>
+            <p className="text-slate-500 max-w-xl mx-auto">Small construction business owners wear every hat. Compliance is just one more thing on a list that never gets shorter.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
                 icon: XCircle,
-                title: "Jobs rejected before they start",
-                desc: "Your RAMS get sent back — or ignored entirely — because they don't meet the principal contractor's requirements.",
+                title: "You&apos;re the director and the one writing RAMS",
+                desc: "There's no H&S manager. No office team. It falls on you — usually the night before a job starts.",
               },
               {
                 icon: Clock,
-                title: "Hours wasted on documents",
-                desc: "You're rewriting the same paperwork over and over, not sure if it's actually compliant, and it's eating into your week.",
+                title: "You&apos;ve had work held up over paperwork",
+                desc: "Principal contractors come back asking for more. Your documents get rejected and the job gets delayed. It costs you time and money.",
               },
               {
                 icon: AlertTriangle,
-                title: "Last-minute panic every time",
-                desc: "The client asks for RAMS the day before the job starts. You're scrambling to find something that'll pass.",
+                title: "You&apos;re not sure if what you have is actually compliant",
+                desc: "You've cobbled something together from templates online. It looks fine. But you genuinely don't know if it'll hold up.",
               },
             ].map(({ icon: Icon, title, desc }) => (
               <div key={title} className="bg-red-50 border border-red-100 rounded-xl p-6">
@@ -136,8 +136,8 @@ export default function LandingPage() {
             ))}
           </div>
           <div className="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-5 text-center">
-            <p className="text-amber-900 font-semibold text-sm">Every time this happens, it&apos;s a job delayed or a contract lost.</p>
-            <p className="text-amber-700 text-sm mt-1">There&apos;s a straightforward fix — and it doesn&apos;t involve hiring a consultant.</p>
+            <p className="text-amber-900 font-semibold text-sm">You built this business yourself. You shouldn&apos;t be losing work over a piece of paper.</p>
+            <p className="text-amber-700 text-sm mt-1">SiteReady handles the compliance. You run the company.</p>
           </div>
         </div>
       </section>
@@ -237,9 +237,9 @@ export default function LandingPage() {
       {/* ── CTA ── */}
       <section className="py-20 px-6 bg-blue-600">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Don&apos;t risk losing your next job over paperwork</h2>
+          <h2 className="text-3xl font-bold text-white mb-4">You didn&apos;t start a business to spend your evenings writing RAMS</h2>
           <p className="text-blue-200 mb-8 text-lg leading-relaxed">
-            Every week you leave this unsorted is another job that could get held up, delayed, or lost to someone more prepared. It takes less than 10 minutes to get started.
+            Let us handle the compliance. You focus on winning work, managing your team, and running a business you&apos;re proud of.
           </p>
           <Link
             href="/onboarding"
