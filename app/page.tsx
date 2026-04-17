@@ -112,17 +112,17 @@ export default function LandingPage() {
             {[
               {
                 icon: XCircle,
-                title: "You&apos;re the director and the one writing RAMS",
+                title: "You're the director and the one writing RAMS",
                 desc: "There's no H&S manager. No office team. It falls on you — usually the night before a job starts.",
               },
               {
                 icon: Clock,
-                title: "You&apos;ve had work held up over paperwork",
+                title: "You've had work held up over paperwork",
                 desc: "Principal contractors come back asking for more. Your documents get rejected and the job gets delayed. It costs you time and money.",
               },
               {
                 icon: AlertTriangle,
-                title: "You&apos;re not sure if what you have is actually compliant",
+                title: "You're not sure if what you have is actually compliant",
                 desc: "You've cobbled something together from templates online. It looks fine. But you genuinely don't know if it'll hold up.",
               },
             ].map(({ icon: Icon, title, desc }) => (
