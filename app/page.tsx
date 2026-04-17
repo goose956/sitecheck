@@ -174,11 +174,11 @@ export default function LandingPage() {
       {/* ── TRUST ── */}
       <section className="py-14 px-6 bg-white border-y border-slate-100">
         <div className="max-w-4xl mx-auto">
-          <p className="text-center text-xs text-slate-400 uppercase tracking-widest font-semibold mb-8">Why construction businesses trust SiteReady</p>
+          <p className="text-center text-xs text-slate-400 uppercase tracking-widest font-semibold mb-8">What you can expect</p>
           <div className="grid md:grid-cols-3 gap-8 text-center">
             {[
-              { stat: "500+", label: "contractors using SiteReady" },
-              { stat: "12,000+", label: "RAMS documents generated" },
+              { stat: "48hrs", label: "documents ready to submit" },
+              { stat: "100%", label: "reviewed by a qualified H&S professional" },
               { stat: "24hrs", label: "average expert sign-off time" },
             ].map(({ stat, label }) => (
               <div key={label}>
@@ -231,28 +231,6 @@ export default function LandingPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── PRICING ANCHOR ── */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-slate-900 mb-4">What does it cost?</h2>
-          <p className="text-slate-500 mb-10">Less than you think. A lot less than the alternatives.</p>
-          <div className="grid md:grid-cols-3 gap-5 mb-8">
-            {[
-              { label: "H&S Consultant", price: "£300–£500/day", note: "Minimum day rate, weeks to deliver, can't easily reuse documents", highlight: false },
-              { label: "Doing it yourself", price: "Your time + risk", note: "Hours every week, no review, no guarantee it'll be accepted", highlight: false },
-              { label: "SiteReady", price: "From £49/month", note: "Documents in 48 hours, reviewed by a professional, ready to submit", highlight: true },
-            ].map(({ label, price, note, highlight }) => (
-              <div key={label} className={`rounded-xl p-6 border ${highlight ? "bg-blue-600 border-blue-600 shadow-lg shadow-blue-100" : "bg-slate-50 border-slate-200"}`}>
-                <p className={`text-xs font-semibold uppercase tracking-widest mb-3 ${highlight ? "text-blue-200" : "text-slate-400"}`}>{label}</p>
-                <p className={`text-2xl font-extrabold mb-3 ${highlight ? "text-white" : "text-slate-900"}`}>{price}</p>
-                <p className={`text-xs leading-relaxed ${highlight ? "text-blue-100" : "text-slate-500"}`}>{note}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-sm text-slate-400">Pricing confirmed on early access. No contracts. Cancel any time.</p>
         </div>
       </section>
 
