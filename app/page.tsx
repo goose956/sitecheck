@@ -1,184 +1,174 @@
+"use client";
 import Link from "next/link";
-import { ShieldCheck, FileText, Users, CheckCircle, ArrowRight, Star, Zap, Clock, XCircle, Building2, BadgeCheck } from "lucide-react";
+import { useState } from "react";
+import { ShieldCheck, ArrowRight, CheckCircle, AlertTriangle, Clock, FileX, ThumbsDown, Hammer } from "lucide-react";
 
 export default function LandingPage() {
+  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({ name: "", company: "", trade: "", email: "", issue: "" });
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSubmitted(true);
+  }
+
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white text-slate-900">
+
       {/* Nav */}
       <header className="border-b border-slate-200 sticky top-0 z-50 bg-white/95 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
               <ShieldCheck className="w-5 h-5 text-white" />
             </div>
-            <span className="font-semibold text-slate-900 text-lg">SiteReady</span>
+            <span className="font-bold text-slate-900 text-lg">SiteReady</span>
           </div>
-          <nav className="hidden md:flex items-center gap-8">
-            <a href="#pain" className="text-sm text-slate-600 hover:text-slate-900">Why SiteReady</a>
-            <a href="#features" className="text-sm text-slate-600 hover:text-slate-900">Features</a>
-          </nav>
-          <div className="flex items-center gap-3">
-            <Link href="/dashboard" className="text-sm text-slate-600 hover:text-slate-900 font-medium">Sign in</Link>
-            <Link href="/onboarding" className="bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
-              Get Started
-            </Link>
-          </div>
+          <a href="#get-started" className="bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-blue-700 transition-colors">
+            Get Compliant in 48 Hours
+          </a>
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-slate-50 to-white py-24 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-sm font-medium px-4 py-1.5 rounded-full mb-8">
-            <BadgeCheck className="w-3.5 h-3.5" />
-            CHAS · Constructionline · SafeContractor · SSIP
+      {/* ── HERO ── */}
+      <section className="py-20 md:py-28 px-6 bg-gradient-to-b from-slate-50 to-white">
+        <div className="max-w-3xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 bg-red-50 text-red-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-8 border border-red-100">
+            <AlertTriangle className="w-3.5 h-3.5" />
+            For roofers, electricians, plumbers, groundworkers &amp; fit-out contractors
           </div>
-          <h1 className="text-5xl font-bold text-slate-900 tracking-tight mb-6 leading-tight">
-            Wrong paperwork is costing<br />
-            <span className="text-blue-600">you contracts</span>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-6 leading-[1.15]">
+            Stop Losing Jobs<br className="hidden md:block" /> Over Missing RAMS
           </h1>
-          <p className="text-xl text-slate-500 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Contractors lose directory listings and fail pre-qualification checks every day due to expired, missing, or non-compliant documentation. SiteReady fixes that — fast.
+          <p className="text-lg md:text-xl text-slate-600 mb-4 leading-relaxed max-w-2xl mx-auto">
+            We generate your RAMS and compliance documents, get them reviewed by a qualified H&amp;S professional, and have them ready to submit — in 48 hours.
           </p>
-          <div className="flex items-center justify-center gap-4">
-            <Link href="/onboarding" className="bg-blue-600 text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-blue-700 transition-colors flex items-center gap-2">
-              Get Compliant Today
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link href="/dashboard" className="text-slate-700 font-medium px-6 py-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors">
-              View Demo
-            </Link>
-          </div>
-          <p className="text-sm text-slate-400 mt-4">No credit card required · Free 14-day trial</p>
-        </div>
-
-        {/* Dashboard screenshot placeholder */}
-        <div className="max-w-5xl mx-auto mt-16">
-          <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-slate-700">
-            <div className="flex items-center gap-1.5 px-4 py-3 border-b border-slate-700">
-              <div className="w-3 h-3 rounded-full bg-red-500" />
-              <div className="w-3 h-3 rounded-full bg-amber-500" />
-              <div className="w-3 h-3 rounded-full bg-green-500" />
-              <span className="ml-3 text-xs text-slate-500">siteready.app/dashboard</span>
-            </div>
-            <div className="p-6 grid grid-cols-3 gap-4">
-              <div className="bg-slate-700/50 rounded-xl p-4">
-                <p className="text-slate-400 text-xs mb-1">Compliance Score</p>
-                <p className="text-white text-3xl font-bold">87%</p>
-                <div className="mt-2 w-full bg-slate-600 rounded-full h-1.5">
-                  <div className="bg-green-400 h-1.5 rounded-full" style={{ width: "87%" }} />
-                </div>
-              </div>
-              <div className="bg-slate-700/50 rounded-xl p-4">
-                <p className="text-slate-400 text-xs mb-1">Active RAMS</p>
-                <p className="text-white text-3xl font-bold">12</p>
-                <p className="text-green-400 text-xs mt-1">↑ 3 this month</p>
-              </div>
-              <div className="bg-slate-700/50 rounded-xl p-4">
-                <p className="text-slate-400 text-xs mb-1">Pending Reviews</p>
-                <p className="text-white text-3xl font-bold">2</p>
-                <p className="text-amber-400 text-xs mt-1">Avg 24hr turnaround</p>
-              </div>
-              <div className="col-span-3 bg-slate-700/50 rounded-xl p-4">
-                <p className="text-slate-400 text-xs mb-3">Recent Activity</p>
-                <div className="space-y-2">
-                  {["RAMS approved — Roofing Works, Canary Wharf", "CHAS renewal reminder — expires in 14 days", "New job added — Electrical, Manchester Site"].map((item, i) => (
-                    <div key={i} className="flex items-center gap-2">
-                      <div className={`w-1.5 h-1.5 rounded-full ${i === 0 ? "bg-green-400" : i === 1 ? "bg-amber-400" : "bg-blue-400"}`} />
-                      <span className="text-slate-300 text-xs">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+          <p className="text-base text-slate-500 mb-10 max-w-xl mx-auto">
+            No consultants. No chasing. No last-minute panics before a job starts.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#get-started" className="w-full sm:w-auto bg-blue-600 text-white font-bold px-8 py-4 rounded-xl hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 text-lg shadow-lg shadow-blue-100">
+              Get Compliant in 48 Hours
+              <ArrowRight className="w-5 h-5" />
+            </a>
+            <a href="#how-it-works" className="w-full sm:w-auto text-slate-600 font-medium px-6 py-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors text-center">
+              See how it works
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Pain Points */}
-      <section id="pain" className="py-20 px-6 bg-white">
+      {/* ── PAIN POINTS ── */}
+      <section className="py-20 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Directory listings don&apos;t renew themselves</h2>
-            <p className="text-slate-500 max-w-xl mx-auto">CHAS, Constructionline, SafeContractor — they all require correct, up-to-date documentation. Most contractors fail not because of the work, but the paperwork.</p>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-slate-900 mb-3">Sound familiar?</h2>
+            <p className="text-slate-500">If any of these have happened to you, you&apos;re not alone.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-4">
             {[
               {
-                icon: XCircle,
-                title: "Failed pre-qualification checks",
-                desc: "A missing RAMS or an expired insurance certificate is all it takes to lose a tender. Buyers won't tell you why — they just move on.",
+                icon: FileX,
+                text: "You&apos;ve had a job delayed — or flat-out rejected — because your RAMS weren&apos;t accepted by the principal contractor.",
               },
               {
                 icon: Clock,
-                title: "Renewals that catch you out",
-                desc: "CHAS, Constructionline, and SSIP accreditations expire without warning. Lapsing even briefly can remove you from approved contractor lists overnight.",
+                text: "You&apos;ve spent hours trying to write documents yourself, not sure if they&apos;re actually compliant, and not confident you&apos;ve covered everything.",
               },
               {
-                icon: FileText,
-                title: "Documents that don't hold up",
-                desc: "Generic RAMS copied from the internet are rejected by H&S teams. Buyers want site-specific, properly reviewed documents — not templates.",
+                icon: ThumbsDown,
+                text: "You&apos;ve lost a contract because you didn&apos;t have CHAS or Constructionline, and didn&apos;t know where to start.",
               },
-            ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="bg-red-50 border border-red-100 rounded-xl p-6">
-                <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5 text-red-500" />
+              {
+                icon: AlertTriangle,
+                text: "You&apos;ve had last-minute stress the night before a job starts because the client is asking for paperwork you don&apos;t have.",
+              },
+              {
+                icon: Hammer,
+                text: "You know compliance is important but you&apos;re running a business — you don&apos;t have time to become an H&amp;S expert on top of everything else.",
+              },
+              {
+                icon: ThumbsDown,
+                text: "You&apos;ve paid a consultant before and it cost a fortune, took weeks, and you still weren&apos;t sure if you could use the same documents again.",
+              },
+            ].map(({ icon: Icon, text }, i) => (
+              <div key={i} className="flex gap-4 p-5 rounded-xl bg-slate-50 border border-slate-100">
+                <div className="w-9 h-9 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Icon className="w-4 h-4 text-red-500" />
                 </div>
-                <h3 className="font-semibold text-slate-900 mb-2">{title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{desc}</p>
+                <p className="text-slate-700 text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: text }} />
               </div>
             ))}
           </div>
-          {/* Directory logos row */}
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
-            {["CHAS", "Constructionline", "SafeContractor", "SSIP", "Achilles UVDB", "ISO 9001"].map((name) => (
-              <div key={name} className="bg-slate-100 text-slate-600 text-sm font-semibold px-5 py-2.5 rounded-full">
-                {name}
-              </div>
-            ))}
+          <div className="mt-10 bg-amber-50 border border-amber-200 rounded-xl p-6 text-center">
+            <p className="text-amber-900 font-semibold text-base">Every time this happens, it&apos;s costing you money, time, and jobs.</p>
+            <p className="text-amber-700 text-sm mt-1">There&apos;s a straightforward fix — and it doesn&apos;t involve hiring a consultant.</p>
           </div>
-          <p className="text-center text-xs text-slate-400 mt-4">SiteReady keeps you compliant across all major UK contractor directories</p>
         </div>
       </section>
 
-      {/* Solution / Features */}
-      <section id="features" className="py-20 px-6 bg-slate-50">
+      {/* ── HOW IT WORKS ── */}
+      <section id="how-it-works" className="py-20 px-6 bg-slate-50">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Stay on every approved contractor list</h2>
-            <p className="text-slate-500 max-w-xl mx-auto">SiteReady gives you the documents, sign-offs, and renewal alerts you need to stay accredited and win more work.</p>
+            <h2 className="text-3xl font-bold text-slate-900 mb-3">Here&apos;s how it works</h2>
+            <p className="text-slate-500">Four steps. Sorted in 48 hours.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-4 gap-6">
             {[
               {
-                icon: Zap,
-                title: "AI RAMS Generator",
-                desc: "Generate site-specific RAMS in minutes — not days. Buyers and H&S teams accept them because they are built to spec, not copied from a template.",
-                badge: "New",
+                step: "1",
+                title: "Tell us about the job",
+                desc: "Enter the project details, trade, and site hazards. Takes about 5 minutes. You can upload photos if it helps.",
               },
               {
-                icon: Star,
-                title: "NEBOSH-Certified Review",
-                desc: "Every document is reviewed and signed off by a certified H&S professional within 24 hours. The kind of sign-off that satisfies any pre-qual requirement.",
-                badge: null,
+                step: "2",
+                title: "We generate your documents",
+                desc: "SiteReady produces a full set of RAMS — specific to your job, your trade, and your site.",
               },
               {
-                icon: Building2,
-                title: "Directory Renewal Tracker",
-                desc: "Never let a CHAS, Constructionline, or SSIP lapse. SiteReady tracks every expiry date and prompts you before you fall off an approved list.",
-                badge: null,
+                step: "3",
+                title: "A qualified professional reviews them",
+                desc: "A real H&S expert checks every document before it goes out. Not a chatbot. A qualified human.",
               },
-            ].map(({ icon: Icon, title, desc, badge }) => (
-              <div key={title} className="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <Icon className="w-5 h-5 text-blue-600" />
-                  </div>
-                  {badge && (
-                    <span className="bg-blue-600 text-white text-xs font-semibold px-2 py-0.5 rounded-full">{badge}</span>
-                  )}
+              {
+                step: "4",
+                title: "You get documents ready to submit",
+                desc: "Download, send, and start the job. No rejections. No last-minute rewrites. No stress.",
+              },
+            ].map(({ step, title, desc }) => (
+              <div key={step} className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm relative">
+                <div className="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-sm mb-4">
+                  {step}
                 </div>
-                <h3 className="font-semibold text-slate-900 mb-2">{title}</h3>
+                <h3 className="font-semibold text-slate-900 mb-2 text-sm">{title}</h3>
+                <p className="text-slate-500 text-sm leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <a href="#get-started" className="inline-flex items-center gap-2 bg-blue-600 text-white font-bold px-8 py-4 rounded-xl hover:bg-blue-700 transition-colors text-base shadow-lg shadow-blue-100">
+              Get Started Now
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── TRUST ── */}
+      <section className="py-16 px-6 bg-white border-y border-slate-100">
+        <div className="max-w-4xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-8 text-center">
+            {[
+              { icon: ShieldCheck, title: "Reviewed by qualified H&S professionals", desc: "Every document is checked by a real person with H&S qualifications — not just auto-generated and sent." },
+              { icon: Hammer, title: "Built for UK construction businesses", desc: "Written in plain English, built around UK law, and designed around how trades actually operate on site." },
+              { icon: CheckCircle, title: "Meets CHAS & Constructionline expectations", desc: "Documents are structured to pass SSIP pre-qualification assessments, so you can win accredited work." },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="flex flex-col items-center">
+                <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mb-4">
+                  <Icon className="w-6 h-6 text-blue-600" />
+                </div>
+                <h3 className="font-semibold text-slate-900 mb-2 text-sm">{title}</h3>
                 <p className="text-slate-500 text-sm leading-relaxed">{desc}</p>
               </div>
             ))}
@@ -186,54 +176,172 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Social proof strip */}
-      <section className="py-12 px-6 bg-white border-y border-slate-100">
-        <div className="max-w-4xl mx-auto">
-          <p className="text-center text-sm text-slate-400 mb-6 uppercase tracking-widest font-medium">Trusted by UK contractors across every trade</p>
-          <div className="grid grid-cols-3 gap-6 text-center">
-            <div>
-              <p className="text-3xl font-bold text-slate-900">500+</p>
-              <p className="text-sm text-slate-500 mt-1">contractors using SiteReady</p>
-            </div>
-            <div>
-              <p className="text-3xl font-bold text-slate-900">12,000+</p>
-              <p className="text-sm text-slate-500 mt-1">RAMS documents generated</p>
-            </div>
-            <div>
-              <p className="text-3xl font-bold text-slate-900">98%</p>
-              <p className="text-sm text-slate-500 mt-1">first-time pre-qual pass rate</p>
-            </div>
+      {/* ── BENEFITS ── */}
+      <section className="py-20 px-6 bg-slate-50">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-slate-900 mb-3">What you actually get out of this</h2>
+            <p className="text-slate-500">Less admin. More jobs. No more compliance anxiety.</p>
+          </div>
+          <div className="space-y-4">
+            {[
+              { headline: "You win more work", detail: "Turn up to every tender with the right documents in hand. Stop losing jobs before they&apos;ve even started." },
+              { headline: "You get hours back every week", detail: "No more Saturday evenings rewriting RAMS. No more chasing templates online. It&apos;s handled." },
+              { headline: "You stop worrying about compliance", detail: "Know that every document has been checked by a qualified professional. If something gets questioned, you&apos;re covered." },
+              { headline: "You always have documents ready", detail: "Need RAMS for a new job tomorrow? Generate, review, done. You&apos;re never caught short." },
+              { headline: "You look like a proper operation", detail: "Professional, consistent documents that make principal contractors and clients take you seriously — even as a small team." },
+            ].map(({ headline, detail }) => (
+              <div key={headline} className="flex gap-4 p-5 bg-white rounded-xl border border-slate-200">
+                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-semibold text-slate-900 text-sm">{headline}</p>
+                  <p className="text-slate-500 text-sm mt-0.5 leading-relaxed" dangerouslySetInnerHTML={{ __html: detail }} />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 px-6 bg-blue-600">
+      {/* ── PRICING ANCHOR ── */}
+      <section className="py-20 px-6 bg-white">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl font-bold text-slate-900 mb-4">What does this cost?</h2>
+          <p className="text-slate-500 mb-10 max-w-xl mx-auto">Less than you think. A lot less than the alternatives.</p>
+          <div className="grid md:grid-cols-3 gap-6 mb-10">
+            {[
+              { label: "H&S Consultant", price: "£300–£500/day", note: "Minimum day rate, weeks to deliver, documents you can barely reuse", color: "bg-red-50 border-red-100 text-red-900", noteColor: "text-red-500" },
+              { label: "Doing It Yourself", price: "Your time + risk", note: "Hours every week, no review, and you still don&apos;t know if it&apos;ll be accepted", color: "bg-amber-50 border-amber-100 text-amber-900", noteColor: "text-amber-600" },
+              { label: "SiteReady", price: "From £49/month", note: "Documents ready in 48 hours, reviewed by a professional, ready to submit", color: "bg-blue-600 border-blue-600 text-white", noteColor: "text-blue-200", highlight: true },
+            ].map(({ label, price, note, color, noteColor, highlight }) => (
+              <div key={label} className={`rounded-xl p-6 border ${color}`}>
+                <p className={`text-xs font-semibold uppercase tracking-widest mb-3 ${highlight ? "text-blue-200" : "text-slate-400"}`}>{label}</p>
+                <p className={`text-2xl font-extrabold mb-3 ${highlight ? "text-white" : ""}`}>{price}</p>
+                <p className={`text-xs leading-relaxed ${noteColor}`} dangerouslySetInnerHTML={{ __html: note }} />
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-slate-400">Pricing confirmed on early access. No contracts. Cancel any time.</p>
+        </div>
+      </section>
+
+      {/* ── FINAL CTA ── */}
+      <section className="py-20 px-6 bg-slate-900">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">How many contracts have you already lost?</h2>
-          <p className="text-blue-200 mb-3 text-lg">If your CHAS is lapsing, your RAMS won&apos;t hold up, or your documents aren&apos;t being reviewed by a qualified professional — buyers are already passing you over.</p>
-          <p className="text-blue-300 mb-8">Fix it today. It takes less than 10 minutes to get started.</p>
-          <Link
-            href="/onboarding"
-            className="inline-flex items-center gap-2 bg-white text-blue-600 font-semibold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors text-lg"
-          >
-            Get Compliant Today
+          <h2 className="text-3xl font-bold text-white mb-4">Don&apos;t risk losing your next job over paperwork</h2>
+          <p className="text-slate-400 mb-8 text-lg leading-relaxed">
+            Every week you leave this unsorted, there&apos;s another job that could get held up, delayed, or lost. It doesn&apos;t have to be like this.
+          </p>
+          <a href="#get-started" className="inline-flex items-center gap-2 bg-blue-600 text-white font-bold px-8 py-4 rounded-xl hover:bg-blue-700 transition-colors text-lg shadow-xl shadow-blue-900/40">
+            Request Early Access
             <ArrowRight className="w-5 h-5" />
-          </Link>
-          <p className="text-blue-300 text-sm mt-4">No credit card required · Free 14-day trial</p>
+          </a>
+          <p className="text-slate-500 text-sm mt-4">Free 14-day trial · No credit card required</p>
+        </div>
+      </section>
+
+      {/* ── FORM ── */}
+      <section id="get-started" className="py-20 px-6 bg-white">
+        <div className="max-w-xl mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold text-slate-900 mb-3">Get started today</h2>
+            <p className="text-slate-500">Fill in the form and we&apos;ll be in touch within a few hours to get your first documents sorted.</p>
+          </div>
+          {submitted ? (
+            <div className="bg-green-50 border border-green-200 rounded-2xl p-10 text-center">
+              <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4" />
+              <h3 className="text-xl font-bold text-slate-900 mb-2">You&apos;re on the list</h3>
+              <p className="text-slate-500">We&apos;ll be in touch shortly. In the meantime, take a look at the demo dashboard.</p>
+              <Link href="/dashboard" className="inline-flex items-center gap-2 mt-6 text-blue-600 font-semibold hover:text-blue-700">
+                View the dashboard <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="bg-slate-50 rounded-2xl border border-slate-200 p-8 space-y-5">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Your name</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.name}
+                    onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                    placeholder="James Davies"
+                    className="w-full border border-slate-200 bg-white rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">Company</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.company}
+                    onChange={e => setForm(f => ({ ...f, company: e.target.value }))}
+                    placeholder="Davies Roofing Ltd"
+                    className="w-full border border-slate-200 bg-white rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1.5">Trade</label>
+                <select
+                  required
+                  value={form.trade}
+                  onChange={e => setForm(f => ({ ...f, trade: e.target.value }))}
+                  className="w-full border border-slate-200 bg-white rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="">Select your trade...</option>
+                  {["Roofing", "Electrical", "Plumbing", "Groundworks", "Fit-Out", "Scaffolding", "Painting & Decorating", "Carpentry", "Demolition", "HVAC", "Other"].map(t => (
+                    <option key={t}>{t}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1.5">Email address</label>
+                <input
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+                  placeholder="james@daviesroofing.co.uk"
+                  className="w-full border border-slate-200 bg-white rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1.5">
+                  What&apos;s your biggest compliance headache? <span className="text-slate-400 font-normal">(optional)</span>
+                </label>
+                <textarea
+                  rows={3}
+                  value={form.issue}
+                  onChange={e => setForm(f => ({ ...f, issue: e.target.value }))}
+                  placeholder="e.g. RAMS keep getting rejected, not sure if I need CHAS, always sorting documents last minute..."
+                  className="w-full border border-slate-200 bg-white rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full bg-blue-600 text-white font-bold py-3.5 rounded-xl hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 text-base"
+              >
+                Request Early Access
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <p className="text-xs text-slate-400 text-center">No spam. No sales calls unless you want one. We&apos;ll just reach out to get you set up.</p>
+            </form>
+          )}
         </div>
       </section>
 
       {/* Footer */}
       <footer className="bg-slate-900 text-slate-400 py-10 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 bg-blue-600 rounded flex items-center justify-center">
               <ShieldCheck className="w-4 h-4 text-white" />
             </div>
-            <span className="text-white font-semibold text-sm">SiteReady</span>
+            <span className="text-white font-bold text-sm">SiteReady</span>
           </div>
-          <p className="text-sm">2025 SiteReady. Built for UK construction teams.</p>
+          <p className="text-sm">2025 SiteReady. Built for UK construction businesses.</p>
           <div className="flex gap-6 text-sm">
             <a href="#" className="hover:text-white">Privacy</a>
             <a href="#" className="hover:text-white">Terms</a>
@@ -241,6 +349,7 @@ export default function LandingPage() {
           </div>
         </div>
       </footer>
+
     </div>
   );
 }
