@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ShieldCheck, FileText, Users, CheckCircle, ArrowRight, Star, Zap, Clock } from "lucide-react";
+import { ShieldCheck, FileText, Users, CheckCircle, ArrowRight, Star, Zap, Clock, XCircle, Building2, BadgeCheck } from "lucide-react";
 
 export default function LandingPage() {
   return (
@@ -14,8 +14,8 @@ export default function LandingPage() {
             <span className="font-semibold text-slate-900 text-lg">SiteReady</span>
           </div>
           <nav className="hidden md:flex items-center gap-8">
+            <a href="#pain" className="text-sm text-slate-600 hover:text-slate-900">Why SiteReady</a>
             <a href="#features" className="text-sm text-slate-600 hover:text-slate-900">Features</a>
-            <a href="#pricing" className="text-sm text-slate-600 hover:text-slate-900">Pricing</a>
           </nav>
           <div className="flex items-center gap-3">
             <Link href="/dashboard" className="text-sm text-slate-600 hover:text-slate-900 font-medium">Sign in</Link>
@@ -30,19 +30,19 @@ export default function LandingPage() {
       <section className="bg-gradient-to-b from-slate-50 to-white py-24 px-6">
         <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-700 text-sm font-medium px-4 py-1.5 rounded-full mb-8">
-            <Zap className="w-3.5 h-3.5" />
-            Now with AI-powered RAMS generation
+            <BadgeCheck className="w-3.5 h-3.5" />
+            CHAS · Constructionline · SafeContractor · SSIP
           </div>
           <h1 className="text-5xl font-bold text-slate-900 tracking-tight mb-6 leading-tight">
-            Construction compliance,<br />
-            <span className="text-blue-600">done in minutes</span>
+            Wrong paperwork is costing<br />
+            <span className="text-blue-600">you contracts</span>
           </h1>
           <p className="text-xl text-slate-500 mb-10 max-w-2xl mx-auto leading-relaxed">
-            Generate RAMS documents, track accreditations, and get expert sign-off — all in one platform built for UK construction teams.
+            Contractors lose directory listings and fail pre-qualification checks every day due to expired, missing, or non-compliant documentation. SiteReady fixes that — fast.
           </p>
           <div className="flex items-center justify-center gap-4">
             <Link href="/onboarding" className="bg-blue-600 text-white font-semibold px-8 py-3.5 rounded-xl hover:bg-blue-700 transition-colors flex items-center gap-2">
-              Request Early Access
+              Get Compliant Today
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link href="/dashboard" className="text-slate-700 font-medium px-6 py-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors">
@@ -96,28 +96,28 @@ export default function LandingPage() {
       </section>
 
       {/* Pain Points */}
-      <section className="py-20 px-6 bg-white">
+      <section id="pain" className="py-20 px-6 bg-white">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Sound familiar?</h2>
-            <p className="text-slate-500">Compliance should not be this painful.</p>
+            <h2 className="text-3xl font-bold text-slate-900 mb-4">Directory listings don&apos;t renew themselves</h2>
+            <p className="text-slate-500 max-w-xl mx-auto">CHAS, Constructionline, SafeContractor — they all require correct, up-to-date documentation. Most contractors fail not because of the work, but the paperwork.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
+                icon: XCircle,
+                title: "Failed pre-qualification checks",
+                desc: "A missing RAMS or an expired insurance certificate is all it takes to lose a tender. Buyers won't tell you why — they just move on.",
+              },
+              {
                 icon: Clock,
-                title: "Hours lost to paperwork",
-                desc: "Writing RAMS from scratch for every job wastes days that should be spent on site.",
+                title: "Renewals that catch you out",
+                desc: "CHAS, Constructionline, and SSIP accreditations expire without warning. Lapsing even briefly can remove you from approved contractor lists overnight.",
               },
               {
                 icon: FileText,
-                title: "Outdated documents",
-                desc: "Accreditation renewals slip through the cracks, putting your contracts at risk.",
-              },
-              {
-                icon: Users,
-                title: "Slow expert sign-off",
-                desc: "Chasing qualified reviewers by email creates delays and compliance gaps.",
+                title: "Documents that don't hold up",
+                desc: "Generic RAMS copied from the internet are rejected by H&S teams. Buyers want site-specific, properly reviewed documents — not templates.",
               },
             ].map(({ icon: Icon, title, desc }) => (
               <div key={title} className="bg-red-50 border border-red-100 rounded-xl p-6">
@@ -129,6 +129,15 @@ export default function LandingPage() {
               </div>
             ))}
           </div>
+          {/* Directory logos row */}
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+            {["CHAS", "Constructionline", "SafeContractor", "SSIP", "Achilles UVDB", "ISO 9001"].map((name) => (
+              <div key={name} className="bg-slate-100 text-slate-600 text-sm font-semibold px-5 py-2.5 rounded-full">
+                {name}
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-xs text-slate-400 mt-4">SiteReady keeps you compliant across all major UK contractor directories</p>
         </div>
       </section>
 
@@ -136,27 +145,27 @@ export default function LandingPage() {
       <section id="features" className="py-20 px-6 bg-slate-50">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Everything you need, in one place</h2>
-            <p className="text-slate-500">SiteReady automates the admin so you can focus on the work.</p>
+            <h2 className="text-3xl font-bold text-slate-900 mb-4">Stay on every approved contractor list</h2>
+            <p className="text-slate-500 max-w-xl mx-auto">SiteReady gives you the documents, sign-offs, and renewal alerts you need to stay accredited and win more work.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
                 icon: Zap,
                 title: "AI RAMS Generator",
-                desc: "Generate a complete, site-specific RAMS document in under 5 minutes. Just select your trade, hazards, and controls.",
+                desc: "Generate site-specific RAMS in minutes — not days. Buyers and H&S teams accept them because they are built to spec, not copied from a template.",
                 badge: "New",
               },
               {
                 icon: Star,
-                title: "Expert Review Network",
-                desc: "Submit documents to certified reviewers. Get sign-off within 24 hours, with full audit trail.",
+                title: "NEBOSH-Certified Review",
+                desc: "Every document is reviewed and signed off by a certified H&S professional within 24 hours. The kind of sign-off that satisfies any pre-qual requirement.",
                 badge: null,
               },
               {
-                icon: CheckCircle,
-                title: "Compliance Dashboard",
-                desc: "Track CHAS, Constructionline, insurance, and RAMS expiry in real time. Never miss a renewal.",
+                icon: Building2,
+                title: "Directory Renewal Tracker",
+                desc: "Never let a CHAS, Constructionline, or SSIP lapse. SiteReady tracks every expiry date and prompts you before you fall off an approved list.",
                 badge: null,
               },
             ].map(({ icon: Icon, title, desc, badge }) => (
@@ -177,65 +186,23 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section id="pricing" className="py-20 px-6 bg-white">
+      {/* Social proof strip */}
+      <section className="py-12 px-6 bg-white border-y border-slate-100">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Simple pricing</h2>
-            <p className="text-slate-500">Start free, scale as you grow.</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                name: "Starter",
-                price: "£29",
-                desc: "For sole traders and small teams.",
-                features: ["5 RAMS documents/month", "Compliance dashboard", "Email reminders", "PDF export"],
-                highlight: false,
-              },
-              {
-                name: "Professional",
-                price: "£79",
-                desc: "For growing construction businesses.",
-                features: ["Unlimited RAMS documents", "Expert review (2/month)", "Priority support", "Team access (5 users)", "Custom branding"],
-                highlight: true,
-              },
-              {
-                name: "Enterprise",
-                price: "Custom",
-                desc: "For large contractors and groups.",
-                features: ["Everything in Pro", "Unlimited expert reviews", "API access", "Dedicated account manager", "SSO & audit logs"],
-                highlight: false,
-              },
-            ].map(({ name, price, desc, features, highlight }) => (
-              <div
-                key={name}
-                className={`rounded-xl p-6 border ${highlight ? "bg-blue-600 border-blue-600 shadow-lg shadow-blue-200" : "bg-white border-slate-200"}`}
-              >
-                <h3 className={`font-semibold text-lg mb-1 ${highlight ? "text-white" : "text-slate-900"}`}>{name}</h3>
-                <p className={`text-sm mb-4 ${highlight ? "text-blue-200" : "text-slate-500"}`}>{desc}</p>
-                <p className={`text-4xl font-bold mb-6 ${highlight ? "text-white" : "text-slate-900"}`}>
-                  {price}
-                  {price !== "Custom" && <span className={`text-base font-normal ${highlight ? "text-blue-200" : "text-slate-400"}`}>/mo</span>}
-                </p>
-                <ul className="space-y-2.5 mb-6">
-                  {features.map((f) => (
-                    <li key={f} className="flex items-center gap-2 text-sm">
-                      <CheckCircle className={`w-4 h-4 flex-shrink-0 ${highlight ? "text-blue-200" : "text-green-500"}`} />
-                      <span className={highlight ? "text-blue-100" : "text-slate-600"}>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/onboarding"
-                  className={`block text-center py-2.5 rounded-lg text-sm font-semibold transition-colors ${
-                    highlight ? "bg-white text-blue-600 hover:bg-blue-50" : "bg-slate-900 text-white hover:bg-slate-700"
-                  }`}
-                >
-                  Get started
-                </Link>
-              </div>
-            ))}
+          <p className="text-center text-sm text-slate-400 mb-6 uppercase tracking-widest font-medium">Trusted by UK contractors across every trade</p>
+          <div className="grid grid-cols-3 gap-6 text-center">
+            <div>
+              <p className="text-3xl font-bold text-slate-900">500+</p>
+              <p className="text-sm text-slate-500 mt-1">contractors using SiteReady</p>
+            </div>
+            <div>
+              <p className="text-3xl font-bold text-slate-900">12,000+</p>
+              <p className="text-sm text-slate-500 mt-1">RAMS documents generated</p>
+            </div>
+            <div>
+              <p className="text-3xl font-bold text-slate-900">98%</p>
+              <p className="text-sm text-slate-500 mt-1">first-time pre-qual pass rate</p>
+            </div>
           </div>
         </div>
       </section>
@@ -243,15 +210,17 @@ export default function LandingPage() {
       {/* CTA */}
       <section className="py-20 px-6 bg-blue-600">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Ready to get compliant?</h2>
-          <p className="text-blue-200 mb-8 text-lg">Join 500+ construction teams already using SiteReady.</p>
+          <h2 className="text-3xl font-bold text-white mb-4">How many contracts have you already lost?</h2>
+          <p className="text-blue-200 mb-3 text-lg">If your CHAS is lapsing, your RAMS won&apos;t hold up, or your documents aren&apos;t being reviewed by a qualified professional — buyers are already passing you over.</p>
+          <p className="text-blue-300 mb-8">Fix it today. It takes less than 10 minutes to get started.</p>
           <Link
             href="/onboarding"
             className="inline-flex items-center gap-2 bg-white text-blue-600 font-semibold px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors text-lg"
           >
-            Request Early Access
+            Get Compliant Today
             <ArrowRight className="w-5 h-5" />
           </Link>
+          <p className="text-blue-300 text-sm mt-4">No credit card required · Free 14-day trial</p>
         </div>
       </section>
 
